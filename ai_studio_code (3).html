@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>DesiReach Pro — Global Indian Creator Intelligence</title>
+<style>
+:root{--bg:#060913;--s:#0d1322;--s2:#131c31;--bd:#1f2b44;--bd2:#2e3f63;--tx:#f8fafc;--mu:#94a3b8;--ac:#6366f1;--ac2:#4f46e5;--ok:#10b981;--warn:#f59e0b;--err:#ef4444;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:radial-gradient(ellipse at top,#141d38 0%,var(--bg) 55%);color:var(--tx);line-height:1.5;min-height:100vh}
+.w{max-width:1400px;margin:0 auto;padding:16px 14px 72px}
+/* Topbar */
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;padding:14px 18px;background:rgba(13,19,34,.85);backdrop-filter:blur(12px);border:1px solid var(--bd);border-radius:16px;margin-bottom:14px;position:sticky;top:8px;z-index:20}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#6366f1,#10b981);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1rem;color:#fff;box-shadow:0 4px 16px rgba(99,102,241,.35)}
+.bt h1{font-size:1.08rem;font-weight:700;letter-spacing:-.02em}
+.bt p{font-size:.75rem;color:var(--mu)}
+.nav{display:flex;flex-wrap:wrap;gap:6px;background:var(--bg);padding:4px;border-radius:11px;border:1px solid var(--bd)}
+.ntab{border:none;background:transparent;color:var(--mu);padding:7px 13px;border-radius:8px;font-size:.8rem;font-weight:600;cursor:pointer;transition:.15s}
+.ntab.active{background:var(--ac);color:#fff;box-shadow:0 2px 10px rgba(99,102,241,.35)}
+/* Buttons */
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 13px;border-radius:10px;font-size:.81rem;font-weight:600;cursor:pointer;border:1px solid var(--bd);background:var(--s2);color:var(--tx);text-decoration:none;white-space:nowrap;transition:.15s}
+.btn:hover{border-color:var(--bd2);background:#1b2742}
+.bp{background:linear-gradient(135deg,#6366f1,#4f46e5);border-color:transparent;color:#fff}
+.bp:hover{filter:brightness(1.08)}
+.bok{background:rgba(16,185,129,.15);border-color:rgba(16,185,129,.4);color:#6ee7b7}
+.bdng{background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.35);color:#fca5a5}
+/* KPI Cards */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:var(--s);border:1px solid var(--bd);border-radius:var(--r);padding:14px 16px;position:relative;overflow:hidden}
+.kpi.hi{border-color:rgba(16,185,129,.45);background:linear-gradient(135deg,rgba(16,185,129,.12),var(--s))}
+.kl{font-size:.7rem;color:var(--mu);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.kv{font-size:1.4rem;font-weight:800;margin-top:3px;letter-spacing:-.02em}
+.ks{font-size:.73rem;color:#6ee7b7;margin-top:2px}
+/* Panels */
+.p{background:var(--s);border:1px solid var(--bd);border-radius:var(--r);padding:15px;margin-bottom:14px;display:flex;flex-direction:column;gap:11px}
+.p.accent{border-color:rgba(99,102,241,.4);background:linear-gradient(135deg,rgba(99,102,241,.08),var(--s))}
+.p.green{border-color:rgba(16,185,129,.35);background:linear-gradient(135deg,rgba(16,185,129,.07),var(--s))}
+.ph{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+.pt{font-size:.88rem;font-weight:700;color:#e2e8f0;display:flex;align-items:center;gap:7px}
+.st{font-size:.79rem;color:#6ee7b7;font-weight:600}
+input[type=text],input[type=url],input[type=number],select,textarea{padding:9px 11px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font-size:.84rem;outline:none;max-width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--ac)}
+.sw{flex:1 1 210px;position:relative}.sw input{width:100%;padding-left:33px}
+.si{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--mu);pointer-events:none}
+.cp{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);font-size:.8rem;cursor:pointer}
+.cp input{accent-color:var(--ok);width:14px;height:14px}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{padding:6px 11px;border-radius:999px;font-size:.76rem;font-weight:600;border:1px solid var(--bd);background:var(--bg);color:var(--mu);cursor:pointer;transition:.15s}
+.pill:hover{color:var(--tx);border-color:var(--bd2)}
+.pill.active{background:var(--ac);color:#fff;border-color:var(--ac)}
+/* Grid & Cards */
+.vbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.vt{display:inline-flex;background:var(--s);border:1px solid var(--bd);border-radius:10px;padding:3px;gap:3px}
+.vb{border:none;background:transparent;color:var(--mu);padding:6px 11px;border-radius:8px;font-size:.79rem;font-weight:600;cursor:pointer}
+.vb.active{background:var(--ac);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:13px}
+.card{background:var(--s);border:1px solid var(--bd);border-radius:var(--r);padding:15px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-2px);border-color:var(--bd2)}
+.card.inb{border-color:rgba(99,102,241,.6);box-shadow:0 0 0 1px rgba(99,102,241,.25)}
+.card.sel{border-color:var(--ok);box-shadow:0 0 0 1px rgba(16,185,129,.35)}
+.ctop{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.pi{display:flex;gap:10px;align-items:center}
+.av{width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.84rem;color:#fff;flex-shrink:0;background:linear-gradient(135deg,#6366f1,#ec4899)}
+.nm{font-weight:700;font-size:.95rem;line-height:1.25}
+.hd{color:#a5b4fc;font-size:.8rem;font-weight:500}
+.pk{display:flex;align-items:center;gap:4px;font-size:.74rem;color:var(--mu);cursor:pointer}
+.pk input{width:15px;height:15px;accent-color:var(--ok)}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.tag{font-size:.69rem;font-weight:600;padding:3px 8px;border-radius:6px;background:var(--s2);border:1px solid var(--bd);color:var(--mu)}
+.tag.f{color:#6ee7b7;background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.28)}
+.tag.b{color:#c7d2fe;background:rgba(99,102,241,.18);border-color:rgba(99,102,241,.38)}
+.tag.w{color:#fcd34d;background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.3)}
+.bio{font-size:.81rem;color:#cbd5e1;margin-top:7px}
+.cb{background:var(--bg);border:1px solid var(--bd);border-radius:9px;padding:8px 10px;font-size:.76rem;color:#e2e8f0;word-break:break-word;margin-top:8px}
+.cl{color:var(--mu);font-size:.66rem;text-transform:uppercase;letter-spacing:.04em;display:block;margin-bottom:2px}
+.sr{display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:.76rem;color:var(--mu);padding-top:8px;border-top:1px dashed var(--bd)}
+.sr select{padding:4px 7px;font-size:.75rem}
+.ca{display:grid;grid-template-columns:1fr auto auto auto;gap:5px;margin-top:8px}
+.ca .btn{padding:7px 9px;font-size:.75rem}
+.tw{overflow-x:auto;background:var(--s);border:1px solid var(--bd);border-radius:var(--r)}
+table{width:100%;border-collapse:collapse;font-size:.8rem;text-align:left}
+th,td{padding:9px 10px;border-bottom:1px solid var(--bd);vertical-align:middle}
+th{background:var(--s2);color:var(--mu);font-size:.7rem;text-transform:uppercase}
+tr.inb{background:rgba(99,102,241,.08)}
+td a{color:#93c5fd;text-decoration:none;word-break:break-all}
+.empty{text-align:center;padding:38px 16px;background:var(--s);border:1px dashed var(--bd);border-radius:var(--r);color:var(--mu)}
+/* Modal */
+.modal-bg{position:fixed;inset:0;background:rgba(3,6,14,.78);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal-bg.open{display:flex}
+.modal{background:var(--s);border:1px solid var(--bd2);border-radius:16px;padding:18px;width:100%;max-width:520px;display:flex;flex-direction:column;gap:10px;max-height:90vh;overflow-y:auto}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="w">
+  <header class="top">
+    <div class="brand">
+      <div class="logo">DR</div>
+      <div class="bt">
+        <h1>DesiReach Pro</h1>
+        <p>Global Indian Creator Intelligence &bull; Android Control</p>
+      </div>
+    </div>
+    <nav class="nav">
+      <button class="ntab active" data-tab="dir">📊 Directory</button>
+      <button class="ntab" data-tab="scan">🔎 IG Scanner</button>
+      <button class="ntab" data-tab="sync">⚡ Sync &amp; Control</button>
+    </nav>
+    <div class="row">
+      <button class="btn" id="openAddBtn">+ Add</button>
+      <button class="btn bp" id="expCsvBtn">⬇ Export CSV</button>
+    </div>
+  </header>
+
+  <section class="kpis">
+    <div class="kpi hi"><div class="kl">Matches Your Conditions</div><div class="kv" id="condN">123 / 123</div><div class="ks" id="condSub">Indian + Country + Followers</div></div>
+    <div class="kpi"><div class="kl">Showing Now</div><div class="kv" id="visN">123</div><div class="ks" style="color:var(--mu)" id="timerTxt">Auto-check: 05:00</div></div>
+    <div class="kpi"><div class="kl">Direct Email / Phone</div><div class="kv" id="dirN">0</div><div class="ks" style="color:var(--mu)">Public outreach ready</div></div>
+    <div class="kpi"><div class="kl">Shortlisted / Confirmed</div><div class="kv"><span id="selN">0</span> / <span id="confN">0</span></div><div class="ks" style="color:var(--mu)">Saved on your phone</div></div>
+  </section>
+
+  <!-- TAB 1: DIRECTORY -->
+  <section id="tab-dir">
+    <div class="p">
+      <div class="ph"><div class="pt">🎯 Country &amp; Follower Filters</div><button class="btn" id="showAllBtn">Show All (<span id="allN">123</span>)</button></div>
+      <div class="row">
+        <div class="sw"><span class="si">🔍</span><input type="text" id="qIn" placeholder="Search name, @handle, email, phone, city, niche..."/></div>
+        <select id="coF"></select>
+        <select id="rgF"></select>
+        <input type="number" id="minF" placeholder="Min Followers (e.g. 10000)" style="width:165px"/>
+        <input type="number" id="maxF" placeholder="Max Followers (optional)" style="width:165px"/>
+        <select id="soF">
+          <option value="niche">Sort: Country &amp; Niche</option>
+          <option value="followers-desc">Followers: High–Low</option>
+          <option value="followers-asc">Followers: Low–High</option>
+          <option value="name-asc">Name: A–Z</option>
+          <option value="shortlisted">Shortlisted First</option>
+        </select>
+      </div>
+      <div class="pills" id="folPills">
+        <button class="pill active" data-min="10000" data-max="">10K+ (Default)</button>
+        <button class="pill" data-min="10000" data-max="99999">10K – 100K Micro</button>
+        <button class="pill" data-min="100000" data-max="499999">100K – 500K Mid</button>
+        <button class="pill" data-min="500000" data-max="999999">500K – 1M Macro</button>
+        <button class="pill" data-min="1000000" data-max="">1M+ Mega</button>
+        <button class="pill" data-min="0" data-max="">All Sizes</button>
+      </div>
+      <div class="pills" id="cPills"></div>
+      <div class="pills" id="nPills"></div>
+      <div class="row">
+        <label class="cp"><input type="checkbox" id="onlyDir"/> Direct Email / Phone only</label>
+        <label class="cp"><input type="checkbox" id="hideEx" checked/> Hide Excluded</label>
+        <select id="statF"><option value="all">Status: All</option><option value="New">New</option><option value="Contacted">Contacted</option><option value="Replied">Replied</option><option value="Confirmed">Confirmed</option><option value="Excluded">Excluded</option></select>
+      </div>
+    </div>
+
+    <div class="p accent">
+      <div class="ph"><div class="pt">📋 Batch Copy (10 Users at a Time)</div><div class="st" id="copyMsg"></div></div>
+      <div class="row">
+        <select id="batchSel"></select>
+        <select id="fmtSel"><option value="urls">URLs Only (10 lines)</option><option value="hc">@Handle | URL | Contact</option><option value="tsv">Excel / Sheets (All Columns)</option></select>
+        <button class="btn bp" id="cp10Btn">📋 Copy Current 10</button>
+        <button class="btn bok" id="nx10Btn">⏭ Copy &amp; Next 10</button>
+        <button class="btn" id="pk10Btn">☑ Pick 10</button>
+        <button class="btn" id="clrPick">Clear Picks</button>
+      </div>
+    </div>
+
+    <div class="vbar">
+      <div style="font-size:.82rem;color:var(--mu)" id="sumTxt"></div>
+      <div class="vt"><button class="vb active" id="vCard">🃏 Cards</button><button class="vb" id="vTbl">📋 Table</button></div>
+    </div>
+    <main id="mount"></main>
+  </section>
+
+  <!-- TAB 2: IG SCANNER -->
+  <section id="tab-scan" class="hidden">
+    <div class="p green">
+      <div class="ph"><div class="pt">🔎 Instagram Indian Creator Scanner (Any Country)</div></div>
+      <p style="font-size:.83rem;color:var(--mu)">Browsers cannot directly scrape private Instagram databases, so use this <strong>X-Ray Scanner</strong> to discover real Indian creators on Instagram in <em>any</em> country, then paste found handles below to add them instantly to your directory.</p>
+      <div class="row">
+        <select id="scCountry">
+          <option value="United Kingdom">🇬🇧 United Kingdom</option>
+          <option value="Singapore">🇸🇬 Singapore</option>
+          <option value="United Arab Emirates">🇦🇪 UAE / Dubai</option>
+          <option value="United States">🇺🇸 United States</option>
+          <option value="Canada">🇨🇦 Canada</option>
+          <option value="Australia">🇦🇺 Australia</option>
+          <option value="India">🇮🇳 India</option>
+        </select>
+        <input type="text" id="scNiche" placeholder="Niche (e.g. fitness, food, finance, comedy)" style="flex:1 1 180px"/>
+        <input type="text" id="scIdentity" value="Indian OR Desi OR NRI" placeholder="Identity keywords" style="flex:1 1 160px"/>
+        <label class="cp"><input type="checkbox" id="scEmail" checked/> Must show @gmail.com / email</label>
+        <button class="btn bp" id="runXrayBtn">🚀 Scan Public IG Profiles ↗</button>
+      </div>
+    </div>
+
+    <div class="p">
+      <div class="ph"><div class="pt">📥 Bulk Import Handles / URLs / CSV Found During Scan</div></div>
+      <p style="font-size:.81rem;color:var(--mu)">Paste one per line: <code>@handle</code> OR <code>https://www.instagram.com/handle/</code> OR <code>Name, @handle, Email, Followers</code></p>
+      <div class="row">
+        <input type="text" id="biCountry" value="United Kingdom" placeholder="Country (e.g. United Kingdom, Singapore, UAE)" style="flex:1 1 160px"/>
+        <input type="text" id="biCity" placeholder="City (e.g. London, UK)" style="flex:1 1 140px"/>
+        <input type="text" id="biNiche" value="Comedy & Skits" placeholder="Niche" style="flex:1 1 150px"/>
+        <input type="number" id="biFol" value="15000" placeholder="Default Followers" style="width:140px"/>
+      </div>
+      <textarea id="biText" rows="5" placeholder="@example_creator&#10;https://www.instagram.com/another_creator/&#10;Rohan Mehta, @rohanuk, rohan@gmail.com, 45000"></textarea>
+      <div class="row"><button class="btn bok" id="biBtn">➕ Add All to My Directory</button><span class="st" id="biMsg"></span></div>
+    </div>
+
+    <div class="p accent">
+      <div class="ph"><div class="pt">🔌 Optional: Live Apify Instagram API Scanner (For Automated Follower Refresh)</div></div>
+      <p style="font-size:.81rem;color:var(--mu)">If you have an <a href="https://apify.com/apify/instagram-profile-scraper" target="_blank" style="color:#93c5fd">Apify Instagram Profile Scraper</a> token, paste it here to fetch live follower counts &amp; bios for up to 10 visible handles on demand.</p>
+      <div class="row">
+        <input type="text" id="apifyKey" placeholder="Optional Apify API Token (apify_api_...)" style="flex:1 1 240px"/>
+        <button class="btn" id="apifyScanBtn">⚡ Live Refresh Current 10 via Apify</button>
+        <span class="st" id="apifyMsg"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: SYNC & BACKUP -->
+  <section id="tab-sync" class="hidden">
+    <div class="p green">
+      <div class="ph"><div class="pt">⚡ 5-Minute Live Google Sheets Sync</div><div class="st" id="syncTxt2">Next update in 05:00</div></div>
+      <p style="font-size:.82rem;color:var(--mu)">Publish a Google Sheet as CSV (<em>File &rarr; Share &rarr; Publish to web &rarr; CSV</em>) and connect it here so edits from your Google Sheets Android app auto-update every 5 minutes.</p>
+      <div class="row">
+        <input type="url" id="sheetUrl" style="flex:1 1 260px" placeholder="Paste Google Sheets CSV link..."/>
+        <button class="btn bok" id="connBtn">🔗 Connect</button>
+        <button class="btn" id="syncBtn">🔄 Update Now</button>
+        <button class="btn" id="rstBtn">Use Built-in 123</button>
+      </div>
+    </div>
+
+    <div class="p">
+      <div class="ph"><div class="pt">💾 Full Android Data Control &amp; Backup</div></div>
+      <div class="row">
+        <button class="btn" id="cpCsvBtn">📄 Copy CSV Text</button>
+        <button class="btn" id="bakBtn">⬇ Download Full JSON Backup</button>
+        <button class="btn bdng" id="resetEditsBtn">Reset Local Edits</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ADD / EDIT MODAL -->
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <div class="ph"><div class="pt" id="mTitle">Add / Edit Creator</div><button class="btn" id="mClose">✕</button></div>
+    <input type="hidden" id="mId"/>
+    <input type="text" id="mNm" placeholder="Full Real Name"/>
+    <input type="text" id="mHd" placeholder="@handle"/>
+    <input type="url" id="mUrl" placeholder="https://www.instagram.com/handle/"/>
+    <input type="text" id="mCt" placeholder="Email / Phone / Agency / IG DM"/>
+    <div class="row">
+      <input type="text" id="mCo" placeholder="Country (e.g. United Kingdom, Singapore, UAE)" style="flex:1"/>
+      <input type="text" id="mCi" placeholder="City (e.g. London, UK)" style="flex:1"/>
+    </div>
+    <div class="row">
+      <input type="text" id="mNi" placeholder="Niche" style="flex:1"/>
+      <input type="number" id="mFo" placeholder="Followers (e.g. 50000)" style="flex:1"/>
+    </div>
+    <textarea id="mBio" rows="2" placeholder="Notes / Bio"></textarea>
+    <div class="row" style="justify-content:flex-end">
+      <button class="btn bp" id="mSave">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const mem={};
+const lsGet=(k,fb)=>{try{const v=localStorage.getItem(k);return v!==null?v:fb;}catch{return mem[k]!==undefined?mem[k]:fb;}};
+const lsSet=(k,v)=>{mem[k]=v;try{localStorage.setItem(k,v);}catch{}};
+const lsDel=k=>{delete mem[k];try{localStorage.removeItem(k);}catch{}};
+
+const UK="United Kingdom",SG="Singapore",LD="London",HC="Home Counties",NW="North West",MD="Midlands",SC="Scotland",UKW="UK-Wide";
+const N1="Comedy & Skits",N2="Food & Cooking",N3="Fashion & Style",N4="Beauty & Skincare",N5="Health & Medical",N6="Sports & Fitness",N7="Tech & Finance",N8="Travel & Life",N9="Music & DJs",N10="Film, TV & Law";
+const C=(id,name,contact,niche,followers,followersLabel,country,region,city,bio)=>({id,name,handle:"@"+id,url:`https://www.instagram.com/${id}/`,contact,niche,followers,followersLabel,country,region,city,bio});
+
+const defaultCreators=[
+  C("sindhuvee","Sindhu Vee","general@cobjmanagement.co.uk | PBJ: +44 20 7287 1112",N1,1270000,"~1.27M",UK,LD,"London, UK","Indian-born UK stand-up comic & BBC host."),
+  C("iconicakes","Sara & Avni Deshmukh","IG DM @iconicakes | Mgmt: Insanity HQ",N1,510300,"~510.3K",UK,LD,"London, UK","British-Indian sister duo comedy skits."),
+  C("mrnishkumar","Nish Kumar","daisy@pbjmanagement.co.uk | +44 20 7287 1112",N1,414400,"~414.4K",UK,LD,"London, UK","Stand-up comic & Pod Save the UK co-host."),
+  C("paulchowdhry","Paul Chowdhry","partnerships@paulchowdhry.com",N1,365400,"~365.4K",UK,LD,"London, UK","Arena stand-up comic & PudCast host."),
+  C("eshadhingra","Esha Dhingra","IG DM @eshadhingra (Gmail in bio)",N1,232900,"~232.9K",UK,LD,"London, UK","Punjabi-British couple & Desi comedy reels."),
+  C("planetparle","Parle Patel","management@parlepatel.com | planetparle@gmail.com",N1,85000,"~85K",UK,LD,"London, UK","British-Indian Gujarati character skits."),
+  C("meera.syal","Dame Meera Syal","IG DM @meera.syal (UK talent agent)",N1,35000,"~35K",UK,LD,"London, UK","Goodness Gracious Me legend & author."),
+  C("tommysandhu","Tommy Sandhu","IG DM @tommysandhu (Chutnaze / bio)",N1,26000,"~26K",UK,LD,"London, UK","Stand-up comic, presenter & Chutnaze founder."),
+  C("ahirshah","Ahir Shah","IG DM @ahirshah (UK comedy agent)",N1,20900,"~20.9K",UK,LD,"London, UK","Edinburgh Comedy Award-winning comic."),
+  C("nina.wadia","Nina Wadia OBE","IG DM @nina.wadia (acting/PR agent)",N1,19500,"~19.5K+",UK,HC,"Surrey, UK","Goodness Gracious Me & EastEnders actress."),
+  C("chetnamakan","Chetna Makan","chetnamakan.co.uk/contact | IG DM @chetnamakan",N2,731600,"~731.6K",UK,HC,"Kent, UK","Bake Off alumna & 10x cookbook author."),
+  C("seemagetsbaked","Seema Pankhania","seemagetsbaked@gmail.com",N2,444000,"~444K+",UK,LD,"London, UK","Chef & viral recipe reels (ex-Mob Kitchen)."),
+  C("nishakatona","Nisha Katona MBE","mowglistreetfood.com | IG DM @nishakatona",N2,330900,"~330.9K",UK,NW,"Liverpool, UK","Mowgli Street Food founder & TV judge."),
+  C("anjuladevi","Anjula Devi","support@anjuladevi.com | anjuladevi.com",N2,290000,"~290K–306.9K",UK,LD,"West London, UK","Chef, author & Man United consultant chef."),
+  C("ravneeteats","Ravneet Gill","IG DM @ravneeteats (mgmt in bio)",N2,217600,"~217.6K",UK,LD,"London, UK","Pastry chef & Junior Bake Off judge."),
+  C("poetryofspices","Mini Bhuwania","info@poetryofspices.com | poetryofspices.com",N2,173900,"~173.9K",UK,LD,"London, UK","London-based Indian vegetarian chef."),
+  C("meerasodha","Meera Sodha","hello@meerasodha.com | jane@lutyensrubinstein.co.uk",N2,171800,"~171.8K",UK,LD,"London, UK","Guardian Feast columnist & cookbook author."),
+  C("renes.cravings","Rene Subash","IG DM @renes.cravings (collabs in bio)",N2,155100,"~155.1K",UK,NW,"Liverpool, UK","Scouse-Indian foodie & cookbook author."),
+  C("asmakhanlondon","Asma Khan","darjeeling-express.com | IG DM @asmakhanlondon",N2,140000,"~140K",UK,LD,"London, UK","Darjeeling Express founder & Chef's Table star."),
+  C("yourdailytreats","Aman Ranjan & Hiya Narang","IG DM @yourdailytreats (collab email in bio)",N2,136600,"~136.6K",UK,LD,"London, UK","London Indian couple food & lifestyle guides."),
+  C("rahi_chadda","Rahi Chadda","IG DM @rahi_chadda (agency & PR in bio)",N3,1300000,"~1.3M+",UK,LD,"London, UK","Luxury model & Dior Beauty ambassador."),
+  C("cocobeautea","Hannah Desai","cocobeautea@mcsaatchisocial.com",N3,700000,"~700K–1.6M",UK,LD,"London, UK","London luxury & high-street fashion creator."),
+  C("neelamkg","Neelam Kaur Gill","IG DM @neelamkg (agency in bio)",N3,370000,"~370K+",UK,LD,"London, UK","Supermodel & L'Oréal Paris UK ambassador."),
+  C("bonnierakhit","Bonnie Rakhit","bonnierakhit.com | IG DM @bonnierakhit",N3,92500,"~92.5K",UK,LD,"London, UK","Former Elle UK Fashion Editor & TV presenter."),
+  C("manindersachdeva","Maninder Sachdeva","IG DM @manindersachdeva (oursagency in bio)",N3,73700,"~73.7K",UK,LD,"London, UK","Sikh menswear & London style creator."),
+  C("shloka","Shloka Narang","thesilksneaker.com | IG DM @shloka",N3,56200,"~56.2K",UK,LD,"London, UK","London luxury fashion blogger (The Silk Sneaker)."),
+  C("kavitacola","Kavita Cola","IG DM @kavitacola (Substack/styling in bio)",N3,56000,"~34.9K–56K",UK,LD,"London, UK","London fashion stylist & beauty curator."),
+  C("manisha_anand","Manisha Anand","IG DM @manisha_anand (PR email in bio)",N3,41700,"~41.7K",UK,LD,"London, UK","London fashion, fragrance & luxury lifestyle."),
+  C("gurjsohanpal","Gurj Sohanpal","IG DM @gurjsohanpal (menswear in bio)",N3,23100,"~23.1K",UK,LD,"London, UK","British-Indian menswear & tailoring creator."),
+  C("styleandstylus","Rashpal","IG DM @styleandstylus (blog email in bio)",N3,21100,"~21.1K",UK,LD,"London, UK","British South Asian menswear blogger."),
+  C("kaushal","Kaushal Mandani","IG DM @kaushal (justkaushal.com in bio)",N4,1100000,"~1.1M",UK,HC,"London / Essex, UK","Beauty & wellness creator, Complimist founder."),
+  C("drvanitarattan","Dr. Vanita Rattan","sales@skincarebydrv.com | aftercare@skincarebydrv.com",N4,675000,"~675K–679.1K",UK,LD,"London, UK","UK doctor & skincare formulator."),
+  C("amenakhan","Amena Khan","amenaofficial.com | IG DM @amenakhan",N4,522700,"~522.7K",UK,MD,"Leicester, UK","Beauty pioneer & Ardere Cosmetics co-founder."),
+  C("erim","Erim Kaur","contact@erimkaur.com | care@byerim.com | +44 7707 071984",N4,404400,"~404.4K",UK,LD,"London, UK","ByErim haircare founder & lifestyle creator."),
+  C("corallistablog","Ankita Chaturvedi","IG DM @corallistablog (collabs in bio)",N4,368400,"~368.4K",UK,NW,"Manchester, UK","Manchester-based Indian makeup educator."),
+  C("harnaamkaur","Harnaam Kaur","IG DM @harnaamkaur (PR in bio)",N4,231200,"~231.2K",UK,HC,"Slough, UK","Model, speaker & inclusivity advocate."),
+  C("anchal","Anchal Seda","anchalseda.com | IG DM @anchal",N4,140900,"~140.9K",UK,LD,"London, UK","Makeup artist, BBC presenter & author."),
+  C("makeupbypompy","Pompy Hans","IG DM @makeupbypompy (booking in bio)",N4,110500,"~110.5K",UK,LD,"London, UK","Celebrity Indian makeup & hair artist."),
+  C("anjalimahto","Dr. Anjali Mahto","Self London / Rebecca Lee Comms | IG DM @anjalimahto",N4,104300,"~104.3K",UK,LD,"London, UK","Harley Street dermatologist & author."),
+  C("soniaharia","Sonia Haria","IG DM @soniaharia (Telegraph Beauty Director)",N4,22600,"~22.6K",UK,LD,"London, UK","Beauty Director at The Telegraph."),
+  C("drkaranrajan","Dr. Karan Rajan","drkaranrajan.com | podcastadsales@sonymusic.com",N5,2167700,"~2.17M",UK,LD,"London, UK","NHS surgeon & bestselling health author."),
+  C("drchatterjee","Dr. Rangan Chatterjee","info@drchatterjee.com | drchatterjee@carverpr.co.uk",N5,1760400,"~1.76M",UK,NW,"Manchester, UK","NHS GP, BBC host & podcaster."),
+  C("doctors_kitchen","Dr. Rupy Aujla","info@thedoctorskitchen.com | thedoctorskitchen.com",N5,749700,"~749.7K",UK,LD,"London, UK","NHS GP & culinary medicine pioneer."),
+  C("theradiologistpage","Dr. Naveen Sharma","IG DM @theradiologistpage (collabs in bio)",N5,400000,"~400K–1M+",UK,HC,"Kent, UK","NHS Consultant Radiologist & medical humor."),
+  C("drranj","Dr. Ranj Singh","Talent4 Media | IG DM @drranj",N5,345700,"~345.7K",UK,LD,"London, UK","NHS paediatrician & Morning Live TV doctor."),
+  C("dr.lalitaa","Dr. Lalitaa Suglani","drlalitaa.com | IG DM @dr.lalitaa",N5,236500,"~236.5K",UK,MD,"Birmingham, UK","Psychologist & mental health author."),
+  C("gynaegeek","Dr. Anita Mitra","gynaegeek.com | IG DM @gynaegeek",N5,167000,"~167K–192K",UK,LD,"London, UK","NHS consultant gynaecologist & educator."),
+  C("dr_rajarora","Dr. Raj Arora","IG DM @dr_rajarora (clinic & media in bio)",N5,66700,"~66.7K+",UK,HC,"Windsor / London, UK","NHS GP & ITV This Morning doctor."),
+  C("drpunamkrishan","Dr. Punam Krishan","IG DM @drpunamkrishan (TV/media agent)",N5,51100,"~51.1K+",UK,SC,"Glasgow, Scotland, UK","NHS GP, BBC Morning Live & Strictly alumna."),
+  C("drkhush_","Dr. Khushal Morar","IG DM @drkhush_ (clinic booking in bio)",N5,41800,"~41.8K",UK,NW,"Manchester, UK","UK cosmetic dentist in Manchester & Liverpool."),
+  C("ammandev","Dev Bajwa","IG DM @ammandev (Opposite Nation in bio)",N6,971000,"~971K",UK,LD,"London, UK","Football & fitness creator, Hobby FC founder."),
+  C("montypanesar","Monty Panesar","IG DM @montypanesar (speaking in bio)",N6,301000,"~301K",UK,HC,"Luton / London, UK","Former England Test spin bowler & broadcaster."),
+  C("feelgoodwithlavina","Lavina Mehta MBE","feelgoodwithlavina.com/contact | NodeDrift Mgmt",N6,201800,"~201.8K",UK,HC,"Bushey, UK","MBE personal trainer ('Exercise Snacking')."),
+  C("ravibopara","Ravi Bopara","IG DM @ravibopara (mgmt in bio)",N6,104200,"~104.2K",UK,HC,"Essex, UK","England international cricketer & coach."),
+  C("isaguha","Isa Guha","IG DM @isaguha (broadcast mgmt in bio)",N6,91900,"~91.9K–185K",UK,LD,"London, UK","Former England cricketer & BBC/Sky presenter."),
+  C("yandhanda","Yan Dhanda","IG DM @yandhanda (football agency in bio)",N6,54900,"~54.9K",UK,SC,"Birmingham / Scotland, UK","Pro footballer in Scottish Premiership."),
+  C("missbelashah","Bela Shah","IG DM @missbelashah (media enquiries in bio)",N6,46300,"~46.3K",UK,LD,"London, UK","Sky Sports News lead football presenter."),
+  C("noorinn","Noorin Gulam","IG DM @noorinn (coaching/brand in bio)",N6,39600,"~39.6K–41.4K",UK,HC,"London / Bournemouth, UK","Team England Commonwealth weightlifter."),
+  C("nadianarain","Nadia Narain","nadianarain.com | IG DM @nadianarain",N6,39000,"~39.0K",UK,LD,"London, UK","Yoga pioneer, Triyoga co-founder & author."),
+  C("fitnesskaur","Gurpreet Kaur","IG DM @fitnesskaur (training in bio)",N6,23100,"~23.1K–24K",UK,HC,"Slough, UK","British Sikh calisthenics & Ninja Warrior UK."),
+  C("vikkstar","Vikram Barn (Vikkstar123)","Sidemen / Vikkstar Mgmt (YT & IG bio)",N7,4391500,"~4.39M",UK,LD,"London, UK","Gaming creator, Sidemen co-founder & DJ."),
+  C("rishisunakmp","Rishi Sunak","Parliamentary / Public Office Channels",N7,3200000,"~3.2M",UK,UKW,"North Yorkshire / London, UK","Former UK PM, ex-Goldman Sachs & AI advisor."),
+  C("mrwhosetheboss","Arun Maini (Mrwhosetheboss)","mrwhosetheboss@nightmedia.co",N7,2000000,"~2.0M",UK,MD,"Nottingham, UK","Consumer tech reviewer & mega creator."),
+  C("clearviewdriving","Aman Sanghera","clearviewdriving.co.uk | IG DM @clearviewdriving",N7,673200,"~673.2K",UK,LD,"West London, UK","Approved driving instructor & viral clips."),
+  C("nischa.me","Nischa Shah","nischa.me | London Talent Agent (IG bio)",N7,582800,"~582.8K",UK,LD,"London, UK","Accountant & ex-banker teaching finance."),
+  C("garima_rajput07","Garima Rajput","IG DM @garima_rajput07 (collabs in bio)",N7,195800,"~195.8K",UK,LD,"London, UK","Google Software Engineer sharing UK tech life."),
+  C("_aarava","Aarav Amin (Aarava)","IG DM @_aarava (Quadrant / YT email)",N7,149400,"~149.4K",UK,LD,"London, UK","F1 gaming creator & Quadrant Esports co-founder."),
+  C("mosyed110","Mo Syed","IG DM @mosyed110 (business in bio)",N7,140000,"~140K+",UK,NW,"Manchester / London, UK","Video editor & creator for KSI and Sidemen."),
+  C("tejlalvani","Tej Lalvani","tejlalvani.com/contact | IG DM @tejlalvani",N7,90000,"~90K+",UK,LD,"London, UK","Vitabiotics CEO & BBC Dragons' Den investor."),
+  C("bongfoodlady","Raina Das","IG DM @bongfoodlady (collabs in bio)",N7,13200,"~13.2K",UK,LD,"London, UK","UK marketing exec sharing AI & career tips."),
+  C("linturony","Lintu Rony","IG DM @linturony (collabs in bio)",N8,375100,"~375.1K",UK,LD,"London, UK","London mum, actress & travel across 42+ countries."),
+  C("thecuriouspixie","Sima Sthanakiya","thecuriouspixie.com | IG DM @thecuriouspixie",N8,331000,"~331K",UK,LD,"London, UK","London travel, family & lifestyle creator."),
+  C("anoushkalila","Anoushka Probyn","IG DM @anoushkalila (photo/brand email in bio)",N8,165400,"~165.4K",UK,LD,"London, UK","Half-Indian London travel photographer."),
+  C("absolutelyashika","Ashika D'Souza","IG DM @absolutelyashika (collabs in bio)",N8,157400,"~157.4K",UK,HC,"Maidenhead, UK","Indian expat sharing UK life, visas & travel."),
+  C("nikitabathia","Nikita Bathia","IG DM @nikitabathia (hotel/travel in bio)",N8,105000,"~105K",UK,LD,"London, UK","Luxury travel & boutique stays storyteller."),
+  C("fly_home_or_away","Abhilasha Ashok","IG DM @fly_home_or_away (PR email in bio)",N8,66400,"~66.4K",UK,HC,"Essex, UK","UK family travel & luxury stays creator."),
+  C("thekensingtondiary","Shanti","IG DM @thekensingtondiary",N8,48000,"~48K",UK,LD,"London, UK","London strategist covering family & travel."),
+  C("iyermiles","Divya Iyer","IG DM @iyermiles (UK travel collabs in bio)",N8,36000,"~36K",UK,LD,"London, UK","UK hidden gems, travel, dance & lifestyle."),
+  C("pritomborah1","Pritom Borah","IG DM @pritomborah1",N8,24800,"~24.8K",UK,LD,"London, UK","London daily life vlogs, travel & dance reels."),
+  C("sunnyandshay","Sunny & Shay Grewal","IG DM @sunnyandshay (BBC/media agent)",N8,20600,"~20.6K",UK,LD,"London, UK","BBC Radio London presenters & family life."),
+  C("jasminwalia","Jasmin Walia","IG DM @jasminwalia (booking & PR in bio)",N9,794300,"~794.3K",UK,HC,"Essex / London, UK","British-Indian singer ('Bom Diggy') & TV star."),
+  C("anoushkashankarofficial","Anoushka Shankar","Info@anoushkashankar.com | st@salonithakkar.com",N9,590400,"~590.4K",UK,HC,"Brighton / London, UK","Grammy-nominated sitarist & composer."),
+  C("drzeusworld","Dr Zeus","IG DM @drzeusworld (bookings in bio)",N9,298000,"~298K",UK,MD,"Birmingham, UK","Bhangra & urban Punjabi music producer."),
+  C("ballysagooofficial","Bally Sagoo","IG DM @ballysagooofficial (bookings in bio)",N9,226500,"~226.5K",UK,MD,"Birmingham, UK","Legendary DJ & Asian-fusion music pioneer."),
+  C("sukshindershinda","Sukshinder Shinda","IG DM @sukshindershinda (bookings in bio)",N9,194500,"~194.5K",UK,MD,"Birmingham, UK","Veteran British-Indian Bhangra singer/producer."),
+  C("raxstaruk","Raxstar","IG DM @raxstaruk (music/PR in bio)",N9,88000,"~88K",UK,HC,"Luton / London, UK","British-Indian rapper & BBC Asian Network."),
+  C("panjabimc","Panjabi MC","IG DM @panjabimc (bookings in bio)",N9,69700,"~69.7K",UK,MD,"Coventry, UK","Global Bhangra hitmaker ('Mundian To Bach Ke')."),
+  C("rishirich","Rishi Rich","IG DM @rishirich (Rishi Rich Productions)",N9,51700,"~51.7K",UK,LD,"London, UK","R&B/Bhangra producer (Jay Sean, Juggy D)."),
+  C("nitinsawhney","Nitin Sawhney CBE","nitinsawhney.com | IG DM @nitinsawhney",N9,26300,"~26.3K",UK,LD,"London, UK","Ivor Novello Lifetime Achievement composer."),
+  C("yungsingh35ol","Yung Singh","IG DM @yungsingh35ol (booking agent in bio)",N9,25100,"~25.1K",UK,LD,"London, UK","British-Punjabi Boiler Room DJ in London."),
+  C("simoneashley","Simone Ashley","IG @simoneashley (CAA / Identity Agency)",N10,4700000,"~4.7M",UK,LD,"London, UK","Actress starring in Bridgerton & Sex Education."),
+  C("charithra17","Charithra Chandran","IG @charithra17 (UK acting/PR agency)",N10,1500000,"~1.5M",UK,LD,"Oxford / London, UK","Oxford-educated actress (Bridgerton, One Piece)."),
+  C("itsanitarani","Anita Rani","hello@sistersofdefiance.com | IG DM @itsanitarani",N10,212500,"~212.5K–240K",UK,LD,"London, UK","BBC Countryfile & Radio 4 presenter, author."),
+  C("shini.m","Shini Muthukrishnan","IG DM @shini.m (mgmt email in bio)",N10,161000,"~161K–206.4K",UK,LD,"London / Midlands, UK","BBC Blue Peter presenter & creator."),
+  C("harjapbhangal","Harjap Singh Bhangal","hb@harjapbhangal.co.uk | +44 7956 491 449",N10,56400,"~56.4K",UK,LD,"London, UK","UK immigration lawyer & BBC broadcaster."),
+  C("tvsanjeev","Sanjeev Bhaskar OBE","IG DM @tvsanjeev (PBJ / UK agency)",N10,50000,"~50K+",UK,LD,"London, UK","Actor & comic (Unforgotten, Goodness Gracious Me)."),
+  C("preeyakalidas","Preeya Kalidas","IG DM @preeyakalidas (UK talent agent)",N10,34000,"~34K",UK,LD,"London, UK","Actress & West End singer (EastEnders)."),
+  C("gurpaloppal","Gurpal Singh Oppal","info@gurpaoppal.com | +44 7956 150833",N10,32000,"~32K",UK,LD,"London, UK","London-based UK immigration lawyer."),
+  C("thehistorycorridor","Shalina Patel","IG DM @thehistorycorridor (speaking/PR)",N10,23000,"~23K",UK,LD,"London, UK","Award-winning history teacher & author."),
+  C("ambikamod","Ambika Mod","IG @ambikamod (UK talent agency)",N10,15600,"~15.6K+",UK,LD,"London, UK","BAFTA-winning actress (Netflix's One Day)."),
+  C("darshen","Darshen K","ask.darshen@gmail.com | IG DM @darshen",N1,461000,"~461K",SG,SG,SG,"Singaporean-Indian comedy & lifestyle creator."),
+  C("thesharulchanna","Sharul Channa","sharulchannacollab@gmail.com | IG DM @thesharulchanna",N1,309900,"~198K–309.9K",SG,SG,SG,"Singapore's leading female Indian stand-up comic."),
+  C("ra.ra.kumar","Kumar","raraproductions.com | linktr.ee/raraproductions",N1,223600,"~93.7K–223.6K",SG,SG,SG,"Iconic Singaporean-Indian stand-up & cabaret star."),
+  C("deepakcomedy","Deepak Chandran","contact@deepakcomedy.com | deepakcomedy.com",N1,100000,"~100K",SG,SG,SG,"Singaporean Netflix stand-up comic & satirist."),
+  C("ianjeevan_","Ian Jeevan","IG DM @ianjeevan_ (collabs in bio)",N1,97400,"~91.6K–97.4K",SG,SG,SG,"Singaporean-Indian financial consultant & skits."),
+  C("rishibudhrani","Rishi Budhrani","rishibudhrani.com (contact form) | IG DM",N1,44300,"~44.3K",SG,SG,SG,"Singaporean-Indian stand-up comic & NDP host."),
+  C("dasdyl","Das (Das DD)","IG DM @dasdyl (Mediacorp/collab in bio)",N1,36700,"~36.7K",SG,SG,SG,"Star Awards winner, host & comedy creator."),
+  C("avidixit10","Avi Dixit","contact@support.avidixit10.com | avidixit10.com",N6,823000,"~823K",SG,SG,SG,"Singapore national cricketer & viral creator."),
+  C("suria_velan","T Suriavelan","IG DM @suria_velan (@360entertainment_pro)",N6,330800,"~330.8K",SG,SG,SG,"Singaporean-Indian fitness creator & actor."),
+  C("yogiarun","Arun Rana","IG DM @yogiarun | Pure Yoga Singapore",N6,89700,"~89.7K",SG,SG,SG,"Indian international yoga teacher in Singapore."),
+  C("mastermanojdeshwal","Manoj Deshwal","Tel/WhatsApp: +65 9768 7133 | IG DM",N6,80500,"~65.5K–80.5K",SG,SG,SG,"Singapore-based Indian yoga master & trainer."),
+  C("drsamuelgp","Dr. Samuel Choudhury","drsamuelgp@gmail.com | samuelchoudhury.com",N5,442500,"~442.5K",SG,SG,SG,"Singapore family physician & medical creator."),
+  C("rupiniii","Rupini Anbalagan","IG DM @rupiniii (collabs in bio)",N4,396000,"~396K",SG,SG,SG,"Singaporean-Indian beauty creator & TV host."),
+  C("browngirlvegan_","Ramya Ramesh","IG DM @browngirlvegan_ (email in bio)",N2,393600,"~355.6K–393.6K",SG,SG,SG,"NUS alumna & Singapore vegan recipe creator."),
+  C("rakskitchen","Rajeswari Vijayanand","rakskitchen@gmail.com | rakskitchen.net",N2,143000,"~143K",SG,SG,SG,"Chennai-born Singapore Indian recipe blogger."),
+  C("theshopaholicdiaries","Nitika Bhatia Whig","theshopaholicdiaries@ymail.com",N3,305900,"~303.5K–305.9K",SG,SG,SG,"Delhi-born Singapore luxury fashion & travel."),
+  C("rathi_menon","Rathi Menon","IG DM @rathi_menon (business in bio)",N3,66300,"~60.6K–66.3K",SG,SG,SG,"Miss Universe Singapore 2014, fashion & fitness."),
+  C("esh_wari","Eswari Gunasagar Meyers","IG DM @esh_wari (email in bio)",N10,117500,"~117.2K–117.5K",SG,SG,SG,"Mediacorp Vasantham actress & beauty creator."),
+  C("bharathi.rani","Bharathi Rani","IG DM @bharathi.rani (sponsorship email in bio)",N10,82600,"~80.8K–82.6K",SG,SG,SG,"Actress, emcee, Ngee Ann Poly lecturer & mom."),
+  C("soundari","Udaya Soundari","IG DM @soundari (Mediacorp enquiries in bio)",N10,52900,"~52.9K",SG,SG,SG,"Vasantham Best Actress, NDP host & singer."),
+  C("shub_sg","Shubhada Jayant Bhide","RainbowDiaries.com | IG DM @shub_sg",N8,70900,"~70.9K",SG,SG,SG,"Mumbai-born Singapore mom & travel blogger."),
+  C("tabithanauser","Tabitha Nauser","team@tabithanauser.com | info@crossratioent.com",N9,70600,"~70.6K",SG,SG,SG,"Singaporean-Indian R&B singer & Singapore Social."),
+  C("shanadramaqueen","Aakarshana Saravanan","IG DM @shanadramaqueen (collabs in bio)",N8,26600,"~26.6K",SG,SG,SG,"Singaporean-Indian mom, host & lifestyle creator.")
+];
+
+let custom=JSON.parse(lsGet("dr_cust","[]")),edits=JSON.parse(lsGet("dr_edit","{}")),delIds=new Set(JSON.parse(lsGet("dr_del","[]"))),smap=JSON.parse(lsGet("dr_stat","{}")),sheetData=null;
+const st={tab:"dir",niche:"all",country:"all",region:"all",minF:10000,maxF:Infinity,status:"all",hideEx:true,onlyDir:false,q:"",sort:"niche",view:"cards",batch:0,sheetUrl:lsGet("dr_surl",""),pick:new Set(JSON.parse(lsGet("dr_pick","[]"))),sec:300,last:"Just now"};
+const $=id=>document.getElementById(id);
+$("sheetUrl").value=st.sheetUrl;$("minF").value="10000";$("apifyKey").value=lsGet("dr_apify","");
+
+const fmtF=n=>n>=1e6?`~${(n/1e6).toFixed(2).replace(/\.00$/,"")}M`:n>=1e3?`~${(n/1e3).toFixed(1).replace(/\.0$/,"")}K`:String(n);
+const allList=()=>[...(sheetData||defaultCreators),...custom].filter(c=>!delIds.has(c.id)).map(c=>({...c,...(edits[c.id]||{}),status:smap[c.id]||(edits[c.id]?.status)||c.status||"New"}));
+const isDir=ct=>/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}|\+\d{2,}/i.test(ct||"");
+const isCond=c=>c.followers>=st.minF&&c.followers<=st.maxF&&c.status!=="Excluded";
+const ini=n=>{const p=n.replace(/\(.*?\)/g,"").trim().split(/\s+/);return((p[0]?.[0]||"")+(p[1]?.[0]||"")).toUpperCase();};
+const flag=co=>co===SG?"🇸🇬":co===UK?"🇬🇧":co.includes("Emirates")||co==="UAE"?"🇦🇪":co.includes("States")?"🇺🇸":co==="India"?"🇮🇳":co==="Canada"?"🇨🇦":"🌍";
+
+function parseCsv(t){const rows=[];let cur="",row=[],q=false;for(let i=0;i<t.length;i++){const a=t[i],b=t[i+1];if(a=='"'&&q&&b=='"'){cur+='"';i++;}else if(a=='"'){q=!q;}else if(a==','&&!q){row.push(cur);cur="";}else if((a=='\n'||a=='\r')&&!q){if(a=='\r'&&b=='\n')i++;row.push(cur);if(row.some(v=>v.trim()!==""))rows.push(row);row=[];cur="";}else cur+=a;}if(cur!==""||row.length){row.push(cur);rows.push(row);}return rows;}
+function pFol(s){const c=String(s||"0").toUpperCase().replace(/[^0-9.KM]/g,"");return c.includes("M")?Math.round(parseFloat(c)*1e6):c.includes("K")?Math.round(parseFloat(c)*1e3):parseInt(c,10)||10000;}
+
+async function syncSheet(silent=false){
+  const u=st.sheetUrl.trim();
+  if(!u){st.last=new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});updClock();return;}
+  try{
+    const r=await fetch(`${u}${u.includes("?")?"&":"?"}_ts=${Date.now()}`);if(!r.ok)throw new Error("HTTP "+r.status);
+    const rows=parseCsv(await r.text());if(rows.length<2)throw new Error("Empty CSV");
+    const h=rows[0].map(x=>x.trim().toLowerCase()),ix=(ks,fb)=>{const f=h.findIndex(x=>ks.some(k=>x.includes(k)));return f>=0?f:fb;};
+    sheetData=rows.slice(1).map((x,i)=>{
+      const name=x[ix(["name"],0)]||"Creator "+(i+1),handle=x[ix(["handle"],1)]||"@creator",url=x[ix(["url","instagram"],2)]||"https://www.instagram.com/",contact=x[ix(["contact","email","phone"],3)]||"IG DM "+handle,niche=x[ix(["niche","cat"],4)]||"General",fl=x[ix(["follow"],5)]||"10K",country=x[ix(["country"],6)]||UK,city=x[ix(["city"],7)]||country,bio=x[ix(["note","bio"],8)]||"",status=x[ix(["status"],9)]||"New";
+      return{id:handle.replace(/[^a-z0-9]/gi,"").toLowerCase()+"_"+i,name,handle,url,contact,niche,followers:pFol(fl),followersLabel:fl,country,region:city.split(",")[0].trim(),city,bio,status};
+    });
+    st.last=new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
+    if(!silent)$("copyMsg").textContent=`✓ Synced ${sheetData.length} creators!`;
+  }catch(e){if(!silent)$("copyMsg").textContent=`⚠ Sync error (${e.message}).`;}
+  updSelectors();render();
+}
+
+function updSelectors(){
+  const all=allList(),countries=[...new Set(all.map(c=>c.country))];
+  if(st.country!=="all"&&!countries.includes(st.country))st.country="all";
+  $("coF").innerHTML=[`<option value="all">Country: All (${all.length})</option>`,...countries.map(c=>`<option value="${c}" ${st.country===c?"selected":""}>${flag(c)} ${c}</option>`)].join("");
+  const base=st.country==="all"?all:all.filter(c=>c.country===st.country),regs=[...new Set(base.map(c=>c.region))];
+  if(st.region!=="all"&&!regs.includes(st.region))st.region="all";
+  $("rgF").innerHTML=[`<option value="all">Region: All</option>`,...regs.map(r=>`<option value="${r}" ${st.region===r?"selected":""}>${r}</option>`)].join("");
+  const cc=all.reduce((a,c)=>(a[c.country]=(a[c.country]||0)+1,a),{});
+  $("cPills").innerHTML=[`<button class="pill ${st.country==="all"?"active":""}" data-c="all">All Countries (${all.length})</button>`,...Object.keys(cc).map(k=>`<button class="pill ${st.country===k?"active":""}" data-c="${k}">${flag(k)} ${k} (${cc[k]})</button>`)].join("");
+  const nc=base.reduce((a,c)=>(a[c.niche]=(a[c.niche]||0)+1,a),{});
+  if(st.niche!=="all"&&!nc[st.niche])st.niche="all";
+  $("nPills").innerHTML=[`<button class="pill ${st.niche==="all"?"active":""}" data-n="all">All Niches (${base.length})</button>`,...Object.keys(nc).map(k=>`<button class="pill ${st.niche===k?"active":""}" data-n="${k}">${k} (${nc[k]})</button>`)].join("");
+}
+
+function updClock(){
+  const mn=String(Math.floor(st.sec/60)).padStart(2,"0"),sc=String(st.sec%60).padStart(2,"0");
+  $("timerTxt").textContent=`Auto-check: ${mn}:${sc} • ${st.last}`;
+  $("syncTxt2").textContent=`${st.sheetUrl?"Live Sheet Sync":"Local Auto-Check"} • Next update in ${mn}:${sc} • Checked: ${st.last}`;
+}
+
+function stats(){
+  const all=allList(),m=all.filter(isCond);
+  $("allN").textContent=all.length;$("condN").textContent=`${m.length} / ${all.length}`;
+  $("condSub").textContent=`Min ${fmtF(st.minF).replace("~","")}${st.maxF<Infinity?" – "+fmtF(st.maxF).replace("~",""):""} + Active`;
+  $("dirN").textContent=`${all.filter(c=>isDir(c.contact)).length} / ${all.length}`;
+  $("confN").textContent=all.filter(c=>c.status==="Confirmed").length;$("selN").textContent=st.pick.size;
+  updClock();
+}
+
+function filtered(){
+  const q=st.q.trim().toLowerCase();
+  const l=allList().filter(c=>{
+    if(st.hideEx&&c.status==="Excluded")return false;
+    if(c.followers<st.minF||c.followers>st.maxF)return false;
+    if(st.onlyDir&&!isDir(c.contact))return false;
+    if(st.status!=="all"&&c.status!==st.status)return false;
+    if(st.country!=="all"&&c.country!==st.country)return false;
+    if(st.region!=="all"&&c.region!==st.region)return false;
+    if(st.niche!=="all"&&c.niche!==st.niche)return false;
+    if(q&&!`${c.name} ${c.handle} ${c.contact} ${c.niche} ${c.country} ${c.city} ${c.bio}`.toLowerCase().includes(q))return false;
+    return true;
+  });
+  l.sort((a,b)=>st.sort==="niche"?a.country.localeCompare(b.country)||a.niche.localeCompare(b.niche)||b.followers-a.followers:st.sort==="followers-desc"?b.followers-a.followers:st.sort==="followers-asc"?a.followers-b.followers:st.sort==="name-asc"?a.name.localeCompare(b.name):(st.pick.has(b.id)?1:0)-(st.pick.has(a.id)?1:0)||b.followers-a.followers);
+  return l;
+}
+
+async function copyTxt(t){
+  try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(t);return true;}}catch{}
+  const a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.focus();a.select();
+  let ok=false;try{ok=document.execCommand("copy");}catch{}document.body.removeChild(a);return ok;
+}
+
+async function copy10(adv){
+  const l=filtered();if(!l.length)return;
+  const s=st.batch*10,b=l.slice(s,s+10),m=$("fmtSel").value;
+  const out=m==="urls"?b.map(c=>c.url).join("\n"):m==="hc"?b.map(c=>`${c.handle} | ${c.url} | ${c.contact}`).join("\n"):b.map(c=>[c.name,c.handle,c.url,c.contact,c.niche,c.followersLabel,c.country,c.city,c.status].join("\t")).join("\n");
+  const ok=await copyTxt(out);
+  if(ok)$("copyMsg").textContent=`✓ Copied ${b.length} users (${s+1}–${s+b.length})!`;else prompt(`Copy Users ${s+1}–${s+b.length}:`,out);
+  if(adv){st.batch=(st.batch+1)%Math.ceil(l.length/10);render();}
+}
+
+function toCsv(rows){
+  const h=["Real Name","Handle","Instagram URL","Contact","Niche","Followers","Country","City","Notes","Status"],e=v=>`"${String(v).replace(/"/g,'""')}"`;
+  return[h.map(e).join(","),...rows.map(c=>[c.name,c.handle,c.url,c.contact,c.niche,c.followersLabel,c.country,c.city,c.bio,c.status].map(e).join(","))].join("\n");
+}
+
+function render(){
+  lsSet("dr_pick",JSON.stringify([...st.pick]));stats();
+  const l=filtered(),tb=Math.max(1,Math.ceil(l.length/10));if(st.batch>=tb)st.batch=0;
+  $("batchSel").innerHTML=l.length?Array.from({length:tb},(_,i)=>`<option value="${i}" ${i===st.batch?"selected":""}>Batch ${i+1}: Users ${i*10+1}–${Math.min((i+1)*10,l.length)}</option>`).join(""):`<option value="0">No users</option>`;
+  $("visN").textContent=l.length;
+  const bs=st.batch*10,be=bs+10;$("sumTxt").innerHTML=l.length?`Showing <strong>${l.length}</strong> creators &bull; Active batch: <strong>${bs+1}–${Math.min(be,l.length)}</strong>`:"No creators match.";
+  if(!l.length){$("mount").innerHTML=`<div class="empty">No creators match your filters. Tap <strong>Show All</strong> above.</div>`;return;}
+  if(st.view==="cards"){
+    $("mount").innerHTML=`<div class="grid">${l.map((c,i)=>{const pk=st.pick.has(c.id),ib=i>=bs&&i<be;return`
+      <article class="card ${ib?"inb":""} ${pk?"sel":""}">
+        <div>
+          <div class="ctop"><div class="pi"><div class="av">${ini(c.name)}</div><div><div class="nm">#${i+1} &bull; ${c.name}</div><div class="hd">${c.handle}</div></div></div>
+            <label class="pk"><input type="checkbox" data-id="${c.id}" ${pk?"checked":""}/>Pick</label></div>
+          <div class="tags"><span class="tag f">${c.followersLabel}</span>${ib?`<span class="tag b">Batch ${st.batch+1}</span>`:""}<span class="tag">${c.niche}</span>${c.status==="Excluded"?`<span class="tag w">Excluded</span>`:""}</div>
+          <p class="bio">${c.bio}</p>
+          <div class="cb"><span class="cl">Contact / Outreach</span>${c.contact}</div>
+        </div>
+        <div>
+          <div class="sr"><span>${flag(c.country)} ${c.city}</span>
+            <select class="rs" data-id="${c.id}">${["New","Contacted","Replied","Confirmed","Excluded"].map(s=>`<option value="${s}" ${c.status===s?"selected":""}>${s}</option>`).join("")}</select></div>
+          <div class="ca"><a class="btn bp" href="${c.url}" target="_blank" rel="noopener noreferrer">Open IG ↗</a><button class="btn cpbtn" data-v="${c.url}">URL</button><button class="btn edbtn" data-id="${c.id}">✏️</button><button class="btn bdng delbtn" data-id="${c.id}">🗑</button></div>
+        </div>
+      </article>`;}).join("")}</div>`;
+  }else{
+    $("mount").innerHTML=`<div class="tw"><table><thead><tr><th>#</th><th>Pick</th><th>Name</th><th>Handle</th><th>Instagram URL</th><th>Contact</th><th>Niche</th><th>Followers</th><th>Country</th><th>Status</th><th>Edit</th></tr></thead><tbody>${l.map((c,i)=>`
+      <tr class="${i>=bs&&i<be?"inb":""}"><td><b>${i+1}</b></td><td><input type="checkbox" data-id="${c.id}" ${st.pick.has(c.id)?"checked":""}/></td><td><b>${c.name}</b></td><td>${c.handle}</td><td><a href="${c.url}" target="_blank" rel="noopener noreferrer">${c.url}</a></td><td>${c.contact}</td><td>${c.niche}</td><td>${c.followersLabel}</td><td>${flag(c.country)} ${c.country}</td><td><select class="rs" data-id="${c.id}">${["New","Contacted","Replied","Confirmed","Excluded"].map(s=>`<option value="${s}" ${c.status===s?"selected":""}>${s}</option>`).join("")}</select></td><td><button class="btn edbtn" style="padding:4px 8px" data-id="${c.id}">✏️</button></td></tr>`).join("")}</tbody></table></div>`;
+  }
+}
+
+// Navigation tabs
+document.querySelectorAll(".ntab").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".ntab").forEach(x=>x.classList.remove("active"));b.classList.add("active");
+  ["dir","scan","sync"].forEach(t=>$("tab-"+t).classList.toggle("hidden",t!==b.dataset.tab));
+});
+
+// Modal Add/Edit
+function openModal(c=null){
+  $("mTitle").textContent=c?"Edit Creator":"Add New Creator";$("mId").value=c?c.id:"";
+  $("mNm").value=c?c.name:"";$("mHd").value=c?c.handle:"";$("mUrl").value=c?c.url:"";$("mCt").value=c?c.contact:"";
+  $("mCo").value=c?c.country:UK;$("mCi").value=c?c.city:"London, UK";$("mNi").value=c?c.niche:N1;$("mFo").value=c?c.followers:15000;$("mBio").value=c?c.bio:"";
+  $("modalBg").classList.add("open");
+}
+$("openAddBtn").onclick=()=>openModal();$("mClose").onclick=()=>$("modalBg").classList.remove("open");
+$("mSave").onclick=()=>{
+  const id=$("mId").value,name=$("mNm").value.trim(),handle=$("mHd").value.trim().replace(/^@?/,"@"),url=$("mUrl").value.trim()||`https://www.instagram.com/${handle.slice(1)}/`,contact=$("mCt").value.trim()||"IG DM "+handle,country=$("mCo").value.trim()||UK,city=$("mCi").value.trim()||country,niche=$("mNi").value.trim()||N1,fol=parseInt($("mFo").value,10)||10000,bio=$("mBio").value.trim()||"Added manually.";
+  if(!name)return alert("Enter a name.");
+  const obj={name,handle,url,contact,country,region:city.split(",")[0].trim(),city,niche,followers:fol,followersLabel:fmtF(fol),bio};
+  if(id){edits[id]=obj;lsSet("dr_edit",JSON.stringify(edits));}
+  else{custom.unshift({id:"c_"+Date.now(),...obj});lsSet("dr_cust",JSON.stringify(custom));}
+  $("modalBg").classList.remove("open");updSelectors();render();
+};
+
+// Scanner & Bulk Import
+$("runXrayBtn").onclick=()=>{
+  const co=$("scCountry").value,ni=$("scNiche").value.trim(),id=$("scIdentity").value.trim(),em=$("scEmail").checked?' ("@gmail.com" OR "email" OR "contact")':"";
+  const q=`site:instagram.com "${co}" (${id}) ${ni}${em} -inurl:/p/ -inurl:/reel/`.trim();
+  window.open(`https://www.google.com/search?q=${encodeURIComponent(q)}`,"_blank","noopener,noreferrer");
+};
+$("biBtn").onclick=()=>{
+  const lines=$("biText").value.split(/\n+/).map(x=>x.trim()).filter(Boolean);if(!lines.length)return;
+  const co=$("biCountry").value.trim()||UK,ci=$("biCity").value.trim()||co,ni=$("biNiche").value.trim()||N1,df=parseInt($("biFol").value,10)||15000;
+  let added=0;
+  lines.forEach((ln,i)=>{
+    const parts=ln.split(",").map(s=>s.trim());
+    let name="",handle="",contact="",fol=df;
+    if(parts.length>=2){name=parts[0];handle=parts[1];contact=parts[2]||"";fol=parts[3]?pFol(parts[3]):df;}
+    else{const m=ln.match(/instagram\.com\/([a-z0-9._]+)/i);handle=m?"@"+m[1]:ln.replace(/^@?/,"@");name=handle.slice(1);}
+    const clean=handle.replace(/^@/,"").replace(/[^a-z0-9._]/gi,"");if(!clean)return;
+    custom.unshift({id:"bi_"+Date.now()+"_"+i,name,handle:"@"+clean,url:`https://www.instagram.com/${clean}/`,contact:contact||"IG DM @"+clean,niche:ni,followers:fol,followersLabel:fmtF(fol),country:co,region:ci.split(",")[0].trim(),city:ci,bio:"Added via Scanner Bulk Import."});
+    added++;
+  });
+  lsSet("dr_cust",JSON.stringify(custom));$("biText").value="";$("biMsg").textContent=`✓ Added ${added} creators!`;updSelectors();render();
+};
+$("apifyScanBtn").onclick=async()=>{
+  const tok=$("apifyKey").value.trim();lsSet("dr_apify",tok);if(!tok)return($("apifyMsg").textContent="Paste your Apify token first.");
+  const batch=filtered().slice(st.batch*10,st.batch*10+10);if(!batch.length)return;
+  $("apifyMsg").textContent=`Scanning ${batch.length} profiles via Apify...`;
+  try{
+    const r=await fetch(`https://api.apify.com/v2/acts/apify~instagram-profile-scraper/run-sync-get-dataset-items?token=${encodeURIComponent(tok)}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({usernames:batch.map(c=>c.handle.replace(/^@/, ""))})});
+    if(!r.ok)throw new Error("HTTP "+r.status);
+    const data=await r.json();let n=0;
+    data.forEach(p=>{const hit=batch.find(c=>c.handle.replace(/^@/,"").toLowerCase()===(p.username||"").toLowerCase());if(hit&&p.followersCount){edits[hit.id]={...(edits[hit.id]||{}),followers:p.followersCount,followersLabel:fmtF(p.followersCount),bio:p.biography||hit.bio};n++;}});
+    lsSet("dr_edit",JSON.stringify(edits));$("apifyMsg").textContent=`✓ Refreshed ${n} live profiles!`;render();
+  }catch(e){$("apifyMsg").textContent=`⚠ Apify error: ${e.message}`;}
+};
+
+// Filters & Events
+setInterval(()=>{st.sec--;if(st.sec<=0){st.sec=300;syncSheet(true);}else updClock();},1000);
+$("folPills").onclick=e=>{const b=e.target.closest(".pill");if(!b)return;document.querySelectorAll("#folPills .pill").forEach(x=>x.classList.remove("active"));b.classList.add("active");st.minF=+b.dataset.min||0;st.maxF=b.dataset.max?+b.dataset.max:Infinity;$("minF").value=st.minF||"";$("maxF").value=b.dataset.max||"";st.batch=0;render();};
+$("cPills").onclick=e=>{const b=e.target.closest(".pill");if(!b)return;st.country=b.dataset.c;st.batch=0;updSelectors();render();};
+$("nPills").onclick=e=>{const b=e.target.closest(".pill");if(!b)return;st.niche=b.dataset.n;st.batch=0;updSelectors();render();};
+$("coF").onchange=()=>{st.country=$("coF").value;st.batch=0;updSelectors();render();};
+["qIn","rgF","minF","maxF","statF","soF","hideEx","onlyDir"].forEach(id=>$(id).addEventListener(["qIn","minF","maxF"].includes(id)?"input":"change",()=>{st.q=$("qIn").value;st.region=$("rgF").value;st.minF=+$("minF").value||0;st.maxF=$("maxF").value?+$("maxF").value:Infinity;st.status=$("statF").value;st.sort=$("soF").value;st.hideEx=$("hideEx").checked;st.onlyDir=$("onlyDir").checked;st.batch=0;render();}));
+$("batchSel").onchange=e=>{st.batch=+e.target.value||0;render();};
+$("cp10Btn").onclick=()=>copy10(false);$("nx10Btn").onclick=()=>copy10(true);
+$("pk10Btn").onclick=()=>{const l=filtered(),s=st.batch*10,b=l.slice(s,s+10);b.forEach(c=>st.pick.add(c.id));$("copyMsg").textContent=`✓ Picked ${b.length} users!`;render();};
+$("clrPick").onclick=()=>{st.pick.clear();render();};
+$("showAllBtn").onclick=()=>{st.niche="all";st.country="all";st.region="all";st.minF=0;st.maxF=Infinity;st.status="all";st.q="";st.hideEx=false;st.onlyDir=false;st.batch=0;$("qIn").value="";$("minF").value="";$("maxF").value="";$("statF").value="all";$("hideEx").checked=false;$("onlyDir").checked=false;updSelectors();render();};
+$("vCard").onclick=()=>{st.view="cards";$("vCard").classList.add("active");$("vTbl").classList.remove("active");render();};
+$("vTbl").onclick=()=>{st.view="table";$("vTbl").classList.add("active");$("vCard").classList.remove("active");render();};
+$("mount").onchange=e=>{if(e.target.matches('input[data-id]')){const id=e.target.dataset.id;e.target.checked?st.pick.add(id):st.pick.delete(id);render();}else if(e.target.matches('select.rs')){smap[e.target.dataset.id]=e.target.value;lsSet("dr_stat",JSON.stringify(smap));render();}};
+$("mount").onclick=async e=>{
+  const cp=e.target.closest(".cpbtn"),ed=e.target.closest(".edbtn"),dl=e.target.closest(".delbtn");
+  if(cp){const ok=await copyTxt(cp.dataset.v);if(ok){const o=cp.textContent;cp.textContent="✓";setTimeout(()=>cp.textContent=o,900);}else prompt("Copy:",cp.dataset.v);}
+  else if(ed){const c=allList().find(x=>x.id===ed.dataset.id);if(c)openModal(c);}
+  else if(dl){if(confirm("Remove this creator from your list?")){delIds.add(dl.dataset.id);lsSet("dr_del",JSON.stringify([...delIds]));render();}}
+};
+$("connBtn").onclick=()=>{st.sheetUrl=$("sheetUrl").value.trim();lsSet("dr_surl",st.sheetUrl);st.sec=300;syncSheet(false);};
+$("syncBtn").onclick=()=>{st.sec=300;syncSheet(false);};
+$("rstBtn").onclick=()=>{st.sheetUrl="";$("sheetUrl").value="";sheetData=null;lsDel("dr_surl");updSelectors();render();};
+$("cpCsvBtn").onclick=async()=>{const r=st.pick.size?allList().filter(c=>st.pick.has(c.id)):filtered();alert((await copyTxt(toCsv(r)))?`Copied CSV (${r.length} rows)!`:"Use Export CSV.");};
+$("expCsvBtn").onclick=()=>{const r=st.pick.size?allList().filter(c=>st.pick.has(c.id)):filtered(),a=document.createElement("a");a.href=URL.createObjectURL(new Blob([toCsv(r)],{type:"text/csv;charset=utf-8;"}));a.download="desireach_indian_creators.csv";a.click();};
+$("bakBtn").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({custom,edits,delIds:[...delIds],smap},null,2)],{type:"application/json"}));a.download="desireach_backup.json";a.click();};
+$("resetEditsBtn").onclick=()=>{if(confirm("Reset all local edits, custom additions, and deleted rows?")){["dr_cust","dr_edit","dr_del","dr_stat"].forEach(lsDel);custom=[];edits={};delIds=new Set();smap={};updSelectors();render();}};
+
+updSelectors();render();if(st.sheetUrl)syncSheet(true);
+</script>
+</body>
+</html>
