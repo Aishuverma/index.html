@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>DesiReach Pro — Global Indian Creator Intelligence</title>
+<style>
+:root{--bg:#060913;--s:#0d1322;--s2:#131c31;--bd:#1f2b44;--bd2:#2e3f63;--tx:#f8fafc;--mu:#94a3b8;--ac:#6366f1;--ac2:#4f46e5;--ok:#10b981;--warn:#f59e0b;--err:#ef4444;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:radial-gradient(ellipse at top,#141d38 0%,var(--bg) 55%);color:var(--tx);line-height:1.5;min-height:100vh}
+.w{max-width:1400px;margin:0 auto;padding:16px 14px 72px}
+/* Topbar */
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;padding:14px 18px;background:rgba(13,19,34,.85);backdrop-filter:blur(12px);border:1px solid var(--bd);border-radius:16px;margin-bottom:14px;position:sticky;top:8px;z-index:20}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#6366f1,#10b981);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1rem;color:#fff;box-shadow:0 4px 16px rgba(99,102,241,.35)}
+.bt h1{font-size:1.08rem;font-weight:700;letter-spacing:-.02em}
+.bt p{font-size:.75rem;color:var(--mu)}
+.nav{display:flex;flex-wrap:wrap;gap:6px;background:var(--bg);padding:4px;border-radius:11px;border:1px solid var(--bd)}
+.ntab{border:none;background:transparent;color:var(--mu);padding:7px 13px;border-radius:8px;font-size:.8rem;font-weight:600;cursor:pointer;transition:.15s}
+.ntab.active{background:var(--ac);color:#fff;box-shadow:0 2px 10px rgba(99,102,241,.35)}
+/* Buttons */
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 13px;border-radius:10px;font-size:.81rem;font-weight:600;cursor:pointer;border:1px solid var(--bd);background:var(--s2);color:var(--tx);text-decoration:none;white-space:nowrap;transition:.15s}
+.btn:hover{border-color:var(--bd2);background:#1b2742}
+.bp{background:linear-gradient(135deg,#6366f1,#4f46e5);border-color:transparent;color:#fff}
+.bp:hover{filter:brightness(1.08)}
+.bok{background:rgba(16,185,129,.15);border-color:rgba(16,185,129,.4);color:#6ee7b7}
+.bdng{background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.35);color:#fca5a5}
+/* KPI Cards */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:var(--s);border:1px solid var(--bd);border-radius:var(--r);padding:14px 16px;position:relative;overflow:hidden}
+.kpi.hi{border-color:rgba(16,185,129,.45);background:linear-gradient(135deg,rgba(16,185,129,.12),var(--s))}
+.kl{font-size:.7rem;color:var(--mu);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.kv{font-size:1.4rem;font-weight:800;margin-top:3px;letter-spacing:-.02em}
+.ks{font-size:.73rem;color:#6ee7b7;margin-top:2px}
+/* Panels */
+.p{background:var(--s);border:1px solid var(--bd);border-radius:var(--r);padding:15px;margin-bottom:14px;display:flex;flex-direction:column;gap:11px}
+.p.accent{border-color:rgba(99,102,241,.4);background:linear-gradient(135deg,rgba(99,102,241,.08),var(--s))}
+.p.green{border-color:rgba(16,185,129,.35);background:linear-gradient(135deg,rgba(16,185,129,.07),var(--s))}
+.ph{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+.pt{font-size:.88rem;font-weight:700;color:#e2e8f0;display:flex;align-items:center;gap:7px}
+.st{font-size:.79rem;color:#6ee7b7;font-weight:600}
+input[type=text],input[type=url],input[type=number],select,textarea{padding:9px 11px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font-size:.84rem;outline:none;max-width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--ac)}
+.sw{flex:1 1 210px;position:relative}.sw input{width:100%;padding-left:33px}
+.si{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--mu);pointer-events:none}
+.cp{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);font-size:.8rem;cursor:pointer}
+.cp input{accent-color:var(--ok);width:14px;height:14px}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{padding:6px 11px;border-radius:999px;font-size:.76rem;font-weight:600;border:1px solid var(--bd);background:var(--bg);color:var(--mu);cursor:pointer;transition:.15s}
+.pill:hover{color:var(--tx);border-color:var(--bd2)}
+.pill.active{background:var(--ac);color:#fff;border-color:var(--ac)}
+/* Grid & Cards */
+.vbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.vt{display:inline-flex;background:var(--s);border:1px solid var(--bd);border-radius:10px;padding:3px;gap:3px}
+.vb{border:none;background:transparent;color:var(--mu);padding:6px 11px;border-radius:8px;font-size:.79rem;font-weight:600;cursor:pointer}
+.vb.active{background:var(--ac);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:13px}
+.card{background:var(--s);border:1px solid var(--bd);border-radius:var(--r);padding:15px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-2px);border-color:var(--bd2)}
+.card.inb{border-color:rgba(99,102,241,.6);box-shadow:0 0 0 1px rgba(99,102,241,.25)}
+.card.sel{border-color:var(--ok);box-shadow:0 0 0 1px rgba(16,185,129,.35)}
+.ctop{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.pi{display:flex;gap:10px;align-items:center}
+.av{width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.84rem;color:#fff;flex-shrink:0;background:linear-gradient(135deg,#6366f1,#ec4899)}
+.nm{font-weight:700;font-size:.95rem;line-height:1.25}
+.hd{color:#a5b4fc;font-size:.8rem;font-weight:500}
+.pk{display:flex;align-items:center;gap:4px;font-size:.74rem;color:var(--mu);cursor:pointer}
+.pk input{width:15px;height:15px;accent-color:var(--ok)}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.tag{font-size:.69rem;font-weight:600;padding:3px 8px;border-radius:6px;background:var(--s2);border:1px solid var(--bd);color:var(--mu)}
+.tag.f{color:#6ee7b7;background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.28)}
+.tag.b{color:#c7d2fe;background:rgba(99,102,241,.18);border-color:rgba(99,102,241,.38)}
+.tag.w{color:#fcd34d;background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.3)}
+.bio{font-size:.81rem;color:#cbd5e1;margin-top:7px}
+.cb{background:var(--bg);border:1px solid var(--bd);border-radius:9px;padding:8px 10px;font-size:.76rem;color:#e2e8f0;word-break:break-word;margin-top:8px}
+.cl{color:var(--mu);font-size:.66rem;text-transform:uppercase;letter-spacing:.04em;display:block;margin-bottom:2px}
+.sr{display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:.76rem;color:var(--mu);padding-top:8px;border-top:1px dashed var(--bd)}
+.sr select{padding:4px 7px;font-size:.75rem}
+.ca{display:grid;grid-template-columns:1fr auto auto auto;gap:5px;margin-top:8px}
+.ca .btn{padding:7px 9px;font-size:.75rem}
+.tw{overflow-x:auto;background:var(--s);border:1px solid var(--bd);border-radius:var(--r)}
+table{width:100%;border-collapse:collapse;font-size:.8rem;text-align:left}
+th,td{padding:9px 10px;border-bottom:1px solid var(--bd);vertical-align:middle}
+th{background:var(--s2);color:var(--mu);font-size:.7rem;text-transform:uppercase}
+tr.inb{background:rgba(99,102,241,.08)}
+td a{color:#93c5fd;text-decoration:none;word-break:break-all}
+.empty{text-align:center;padding:38px 16px;background:var(--s);border:1px dashed var(--bd);border-radius:var(--r);color:var(--mu)}
+/* Modal */
+.modal-bg{position:fixed;inset:0;background:rgba(3,6,14,.78);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal-bg.open{display:flex}
+.modal{background:var(--s);border:1px solid var(--bd2);border-radius:16px;padding:18px;width:100%;max-width:520px;display:flex;flex-direction:column;gap:10px;max-height:90vh;overflow-y:auto}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="w">
+  <header class="top">
+    <div class="brand">
+      <div class="logo">DR</div>
+      <div class="bt">
+        <h1>DesiReach Pro</h1>
+        <p>Global Indian Creator Intelligence &bull; Android Control</p>
+      </div>
+    </div>
+    <nav class="nav">
+      <button class="ntab active" data-tab="dir">📊 Directory</button>
+      <button class="ntab" data-tab="scan">🔎 IG Scanner</button>
+      <button class="ntab" data-tab="sync">⚡ Sync &amp; Control</button>
+    </nav>
+    <div class="row">
+      <button class="btn" id="openAddBtn">+ Add</button>
+      <button class="btn bp" id="expCsvBtn">⬇ Export CSV</button>
+    </div>
+  </header>
+
+  <section class="kpis">
+    <div class="kpi hi"><div class="kl">Matches Your Conditions</div><div class="kv" id="condN">123 / 123</div><div class="ks" id="condSub">Indian + Country + Followers</div></div>
+    <div class="kpi"><div class="kl">Showing Now</div><div class="kv" id="visN">123</div><div class="ks" style="color:var(--mu)" id="timerTxt">Auto-check: 05:00</div></div>
+    <div class="kpi"><div class="kl">Direct Email / Phone</div><div class="kv" id="dirN">0</div><div class="ks" style="color:var(--mu)">Public outreach ready</div></div>
+    <div class="kpi"><div class="kl">Shortlisted / Confirmed</div><div class="kv"><span id="selN">0</span> / <span id="confN">0</span></div><div class="ks" style="color:var(--mu)">Saved on your phone</div></div>
+  </section>
+
+  <!-- TAB 1: DIRECTORY -->
+  <section id="tab-dir">
+    <div class="p">
+      <div class="ph"><div class="pt">🎯 Country &amp; Follower Filters</div><button class="btn" id="showAllBtn">Show All (<span id="allN">123</span>)</button></div>
+      <div class="row">
+        <div class="sw"><span class="si">🔍</span><input type="text" id="qIn" placeholder="Search name, @handle, email, phone, city, niche..."/></div>
+        <select id="coF"></select>
+        <select id="rgF"></select>
+        <input type="number" id="minF" placeholder="Min Followers (e.g. 10000)" style="width:165px"/>
+        <input type="number" id="maxF" placeholder="Max Followers (optional)" style="width:165px"/>
+        <select id="soF">
+          <option value="niche">Sort: Country &amp; Niche</option>
+          <option value="followers-desc">Followers: High–Low</option>
+          <option value="followers-asc">Followers: Low–High</option>
+          <option value="name-asc">Name: A–Z</option>
+          <option value="shortlisted">Shortlisted First</option>
+        </select>
+      </div>
+      <div class="pills" id="folPills">
+        <button class="pill active" data-min="10000" data-max="">10K+ (Default)</button>
+        <button class="pill" data-min="10000" data-max="99999">10K – 100K Micro</button>
+        <button class="pill" data-min="100000" data-max="499999">100K – 500K Mid</button>
+        <button class="pill" data-min="500000" data-max="999999">500K – 1M Macro</button>
+        <button class="pill" data-min="1000000" data-max="">1M+ Mega</button>
+        <button class="pill" data-min="0" data-max="">All Sizes</button>
+      </div>
+      <div class="pills" id="cPills"></div>
+      <div class="pills" id="nPills"></div>
+      <div class="row">
+        <label class="cp"><input type="checkbox" id="onlyDir"/> Direct Email / Phone only</label>
+        <label class="cp"><input type="checkbox" id="hideEx" checked/> Hide Excluded</label>
+        <select id="statF"><option value="all">Status: All</option><option value="New">New</option><option value="Contacted">Contacted</option><option value="Replied">Replied</option><option value="Confirmed">Confirmed</option><option value="Excluded">Excluded</option></select>
+      </div>
+    </div>
+
+    <div class="p accent">
+      <div class="ph"><div class="pt">📋 Batch Copy (10 Users at a Time)</div><div class="st" id="copyMsg"></div></div>
+      <div class="row">
+        <select id="batchSel"></select>
+        <select id="fmtSel"><option value="urls">URLs Only (10 lines)</option><option value="hc">@Handle | URL | Contact</option><option value="tsv">Excel / Sheets (All Columns)</option></select>
+        <button class="btn bp" id="cp10Btn">📋 Copy Current 10</button>
+        <button class="btn bok" id="nx10Btn">⏭ Copy &amp; Next 10</button>
+        <button class="btn" id="pk10Btn">☑ Pick 10</button>
+        <button class="btn" id="clrPick">Clear Picks</button>
+      </div>
+    </div>
+
+    <div class="vbar">
+      <div style="font-size:.82rem;color:var(--mu)" id="sumTxt"></div>
+      <div class="vt"><button class="vb active" id="vCard">🃏 Cards</button><button class="vb" id="vTbl">📋 Table</button></div>
+    </div>
+    <main id="mount"></main>
+  </section>
+
+  <!-- TAB 2: IG SCANNER -->
+  <section id="tab-scan" class="hidden">
+    <div class="p green">
+      <div class="ph"><div class="pt">🔎 Instagram Indian Creator Scanner (Any Country)</div></div>
+      <p style="font-size:.83rem;color:var(--mu)">Browsers cannot directly scrape private Instagram databases, so use this <strong>X-Ray Scanner</strong> to discover real Indian creators on Instagram in <em>any</em> country, then paste found handles below to add them instantly to your directory.</p>
+      <div class="row">
+        <select id="scCountry">
+          <option value="United Kingdom">🇬🇧 United Kingdom</option>
+          <option value="Singapore">🇸🇬 Singapore</option>
+          <option value="United Arab Emirates">🇦🇪 UAE / Dubai</option>
+          <option value="United States">🇺🇸 United States</option>
+          <option value="Canada">🇨🇦 Canada</option>
+          <option value="Australia">🇦🇺 Australia</option>
+          <option value="India">🇮🇳 India</option>
+        </select>
+        <input type="text" id="scNiche" placeholder="Niche (e.g. fitness, food, finance, comedy)" style="flex:1 1 180px"/>
+        <input type="text" id="scIdentity" value="Indian OR Desi OR NRI" placeholder="Identity keywords" style="flex:1 1 160px"/>
+        <label class="cp"><input type="checkbox" id="scEmail" checked/> Must show @gmail.com / email</label>
+        <button class="btn bp" id="runXrayBtn">🚀 Scan Public IG Profiles ↗</button>
+      </div>
+    </div>
+
+    <div class="p">
+      <div class="ph"><div class="pt">📥 Bulk Import Handles / URLs / CSV Found During Scan</div></div>
+      <p style="font-size:.81rem;color:var(--mu)">Paste one per line: <code>@handle</code> OR <code>https://www.instagram.com/handle/</code> OR <code>Name, @handle, Email, Followers</code></p>
+      <div class="row">
+        <input type="text" id="biCountry" value="United Kingdom" placeholder="Country (e.g. United Kingdom, Singapore, UAE)" style="flex:1 1 160px"/>
+        <input type="text" id="biCity" placeholder="City (e.g. London, UK)" style="flex:1 1 140px"/>
+        <input type="text" id="biNiche" value="Comedy & Skits" placeholder="Niche" style="flex:1 1 150px"/>
+        <input type="number" id="biFol" value="15000" placeholder="Default Followers" style="width:140px"/>
+      </div>
+      <textarea id="biText" rows="5" placeholder="@example_creator&#10;https://www.instagram.com/another_creator/&#10;Rohan Mehta, @rohanuk, rohan@gmail.com, 45000"></textarea>
+      <div class="row"><button class="btn bok" id="biBtn">➕ Add All to My Directory</button><span class="st" id="biMsg"></span></div>
+    </div>
+
+    <div class="p accent">
+      <div class="ph"><div class="pt">🔌 Optional: Live Apify Instagram API Scanner (For Automated Follower Refresh)</div></div>
+      <p style="font-size:.81rem;color:var(--mu)">If you have an <a href="https://apify.com/apify/instagram-profile-scraper" target="_blank" style="color:#93c5fd">Apify Instagram Profile Scraper</a> token, paste it here to fetch live follower counts &amp; bios for up to 10 visible handles on demand.</p>
+      <div class="row">
+        <input type="text" id="apifyKey" placeholder="Optional Apify API Token (apify_api_...)" style="flex:1 1 240px"/>
+        <button class="btn" id="apifyScanBtn">⚡ Live Refresh Current 10 via Apify</button>
+        <span class="st" id="apifyMsg"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: SYNC & BACKUP -->
+  <section id="tab-sync" class="hidden">
+    <div class="p green">
+      <div class="ph"><div class="pt">⚡ 5-Minute Live Google Sheets Sync</div><div class="st" id="syncTxt2">Next update in 05:00</div></div>
+      <p style="font-size:.82rem;color:var(--mu)">Publish a Google Sheet as CSV (<em>File &rarr; Share &rarr; Publish to web &rarr; CSV</em>) and connect it here so edits from your Google Sheets Android app auto-update every 5 minutes.</p>
+      <div class="row">
+        <input type="url" id="sheetUrl" style="flex:1 1 260px" placeholder="Paste Google Sheets CSV link..."/>
+        <button class="btn bok" id="connBtn">🔗 Connect</button>
+        <button class="btn" id="syncBtn">🔄 Update Now</button>
+        <button class="btn" id="rstBtn">Use Built-in 123</button>
+      </div>
+    </div>
+
+    <div class="p">
+      <div class="ph"><div class="pt">💾 Full Android Data Control &amp; Backup</div></div>
+      <div class="row">
+        <button class="btn" id="cpCsvBtn">📄 Copy CSV Text</button>
+        <button class="btn" id="bakBtn">⬇ Download Full JSON Backup</button>
+        <button class="btn bdng" id="resetEditsBtn">Reset Local Edits</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ADD / EDIT MODAL -->
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <div class="ph"><div class="pt" id="mTitle">Add / Edit Creator</div><button class="btn" id="mClose">✕</button></div>
+    <input type="hidden" id="mId"/>
+    <input type="text" id="mNm" placeholder="Full Real Name"/>
+    <input type="text" id="mHd" placeholder="@handle"/>
+    <input type="url" id="mUrl" placeholder="https://www.instagram.com/handle/"/>
+    <input type="text" id="mCt" placeholder="Email / Phone / Agency / IG DM"/>
+    <div class="row">
+      <input type="text" id="mCo" placeholder="Country (e.g. United Kingdom, Singapore, UAE)" style="flex:1"/>
+      <input type="text" id="mCi" placeholder="City (e.g. London, UK)" style="flex:1"/>
+    </div>
+    <div class="row">
+      <input type="text" id="mNi" placeholder="Niche" style="flex:1"/>
+      <input type="number" id="mFo" placeholder="Followers (e.g. 50000)" style="flex:1"/>
+    </div>
+    <textarea id="mBio" rows="2" placeholder="Notes / Bio"></textarea>
+    <div class="row" style="justify-content:flex-end">
+      <button class="btn bp" id="mSave">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const mem={};
+const lsGet=(k,fb)=>{try{const v=localStorage.getItem(k);return v!==null?v:fb;}catch{return mem[k]!==undefined?mem[k]:fb;}};
+const lsSet=(k,v)=>{mem[k]=v;try{localStorage.setItem(k,v);}catch{}};
+const lsDel=k=>{delete mem[k];try{localStorage.removeItem(k);}catch{}};
+
+const UK="United Kingdom",SG="Singapore",LD="London",HC="Home Counties",NW="North West",MD="Midlands",SC="Scotland",UKW="UK-Wide";
+const N1="Comedy & Skits",N2="Food & Cooking",N3="Fashion & Style",N4="Beauty & Skincare",N5="Health & Medical",N6="Sports & Fitness",N7="Tech & Finance",N8="Travel & Life",N9="Music & DJs",N10="Film, TV & Law";
+const C=(id,name,contact,niche,followers,followersLabel,country,region,city,bio)=>({id,name,handle:"@"+id,url:`https://www.instagram.com/${id}/`,contact,niche,followers,followersLabel,country,region,city,bio});
+
+const defaultCreators=[
+  C("sindhuvee","Sindhu Vee","general@cobjmanagement.co.uk | PBJ: +44 20 7287 1112",N1,1270000,"~1.27M",UK,LD,"London, UK","Indian-born UK stand-up comic & BBC host."),
+  C("iconicakes","Sara & Avni Deshmukh","IG DM @iconicakes | Mgmt: Insanity HQ",N1,510300,"~510.3K",UK,LD,"London, UK","British-Indian sister duo comedy skits."),
+  C("mrnishkumar","Nish K
